@@ -1,0 +1,17 @@
+{
+  "name": "cat-marble-factory",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:tgvn288/cat-marble-factory",
+  "description": "猫猫弹珠厂 · Windows 离线像素增量游戏",
+  "scripts": {
+    "check": "node tools/game-source.cjs",
+    "test": "node tools/game-source.cjs && node qa/check.cjs && node qa/mill.cjs && node qa/depth.cjs",
+    "build:html": "node build.cjs",
+    "bench:logic": "node qa/performance.cjs --logic",
+    "bench:paint": "node qa/performance.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

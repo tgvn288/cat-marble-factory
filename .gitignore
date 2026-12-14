@@ -1,0 +1,45 @@
+# Generated editions and native runtime data
+/Windows版/
+/分享版/
+/猫猫弹珠厂.html
+/desktop/build/
+/desktop/assets/cat.ico
+/desktop/vendor/
+*.zip
+*.exe
+*.pak
+*.building
+*.publishing
+
+# Only test sources belong in qa. Captures use a separate, local profile.
+/qa/*
+!/qa/check.cjs
+!/qa/mill.cjs
+!/qa/depth.cjs
+!/qa/native.cjs
+!/qa/performance.cjs
+!/qa/flow.cjs
+/开发交接-*.md
+/远征协作约定.md
+**/Saves/
+**/Preview/
+**/Profile/
+**/Backups/
+*.log
+*.sav
+*.bak
+*.tmp
+*.tmp.json
+
+# Local tooling
+.env
+.env.*
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+.vscode/
+.idea/
+.vs/
+Thumbs.db
+.DS_Store

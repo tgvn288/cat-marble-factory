@@ -1,0 +1,8 @@
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#181427}
+body{display:grid;place-items:center;color:#ffeabe;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;isolation:isolate}
+body::before{position:absolute;inset:0;content:'';background-image:url(assets/concourse.png);background-position:center;background-size:cover;image-rendering:pixelated;z-index:-2;filter:brightness(.42)}
+body::after{position:absolute;inset:0;content:'';background:repeating-linear-gradient(transparent 0 3px,#1b142e55 3px 5px);z-index:-1}
+#cabinet{display:block;width:min(100vw,177.7777778vh);height:min(56.25vw,100vh);box-shadow:0 0 0 3px #1c162c,0 0 48px #120e2fcc;image-rendering:pixelated;outline:0;touch-action:none;cursor:default;user-select:none}
+#start{position:absolute;max-width:560px;text-align:center;line-height:1.8;background:#211831;padding:20px 32px;border:3px solid #e29c55;overflow-wrap:anywhere}
+#start[hidden],#restore{display:none}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="移动鼠标瞄准，按住加速。让弹珠穿过倍率门，跟猫咪工头一起经营十八座像素车间。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>猫猫弹珠厂 · 像素增量游戏</title>
+<link rel="icon" type="image/png" href="%%FAVICON%%">
+<style>
+* {box-sizing:border-box}
+body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1f172e}
+body{display:grid;place-items:center;color:#ffeabe;font-family:"Microsoft YaHei","PingFang SC",sans-serif;isolation:isolate}
+body::before{position:absolute;inset:0;content:'';background-image:url(%%TOWN%%);background-position:center;background-size:cover;image-rendering:pixelated;z-index:-2;filter:brightness(.58)}
+body::after{position:absolute;inset:0;content:'';background:repeating-linear-gradient(#0e0c1800 0 3px,#1b142e44 3px 5px);z-index:-1}
+#cabinet{display:block;width:min(100vw,177.7777778vh);height:min(56.25vw,100vh);box-shadow:0 0 0 3px #1c162c,0 0 48px #120e2fcc;image-rendering:pixelated;outline:0;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#start{position:absolute;max-width:520px;text-align:center;background:#211831;padding:20px 32px;border:3px solid #e29c55}
+#start[hidden],#restore{display:none}
+</style>
+</head>
+<body>
+<canvas id="cabinet" data-version="%%VERSION%%" width="800" height="450" aria-label="猫猫弹珠厂，鼠标或 A D 移动，按住左键或空格加速，数字键 1 至 5 升级，F2 远征，Tab 快递，F3 补给，F4 巨像，F5 工业园，H 查看说明。" role="application" tabindex="0"></canvas>
+<input type="file" accept=".json,application/json" id="restore" aria-label="选择存档文件" hidden>
+<div id="start" role="status">猫猫工头正在准备弹珠…<noscript>请使用支持 JavaScript 的桌面浏览器打开游戏。</noscript></div>
+<script>
+'use strict';
+%%CODE%%
+(async function launch(){
+ const loading=document.getElementById('start');
+ try{
+   const urls=%%ASSETS%%;
+   const icons=%%ICONS%%;
+   const images={},groups=%%GROUPS%%;
+   const art=FactoryArt.create(images,groups,name=>urls[name]);
+   const first=[art.load('title'),art.load('factory')];
+   const progress=FactoryApp.readLocal(window);
+   const style=art.needed('load',progress.state);
+   if(style)first.push(art.load(style));
+   await Promise.all(first);
+   const make=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+   let app;
+   const prepare=art.gate(()=>app,loading,e=>{loading.hidden=false;loading.textContent=e.message});
+   app=FactoryApp.start(window,document,document.getElementById('cabinet'),images,icons,make,Date.now,null,prepare,progress);
+   loading.hidden=true;
+ }catch(e){
+   loading.textContent='启动失败，请使用桌面版 Chrome 或 Edge 打开完整的 HTML 文件。 '+(e.message||'');
+   console.error(e);
+ }
+})();
+</script>
+</body>
+</html>
